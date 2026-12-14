@@ -1,3 +1,82 @@
 # Scaffold
 
-A modular, menu-driven management system built in C that lets admins create custom applications, define data fields, and manage records with CRUD
+A modular, menu-driven management system built in C. Scaffold enables administrators to create custom applications, define specific data fields, and manage records through a CRUD (Create, Read, Update, Delete) interface.
+
+## Features
+
+- **Custom Application Scaffolding**: Define application structures with multiple management modules.
+- **Dynamic Field Definitions**: Support for custom data fields per management module.
+- **Record Management**: In-memory storage and management of records.
+- **C11 Build System**: Professional build configuration using GCC and Make.
+
+## Project Structure
+
+```text
+.
+├── Makefile          # Build configuration
+├── bin/              # Compiled executables (git-ignored)
+├── include/          # Header files
+│   └── models.h      # Core data structures
+├── src/              # Source files
+│   └── main.c        # Application entry point
+└── readme.md         # Project documentation
+```
+
+## Data Model
+
+The system uses a hierarchical data model to manage applications, modules, and records.
+
+```mermaid
+classDiagram
+    class Application {
+        int management_count
+        int next_management_id
+        int next_record_id
+        Management management[MAX_MANAGEMENTS]
+    }
+    class Management {
+        int id
+        char name[MAX_NAME_LENGTH]
+        int field_count
+        char fields[MAX_FIELDS][MAX_NAME_LENGTH]
+        int record_count
+        Record records[MAX_RECORDS]
+    }
+    class Record {
+        int id
+        char values[MAX_FIELDS][MAX_VALUE_LENGTH]
+    }
+    Application "1" o-- "0..MAX_MANAGEMENTS" Management
+    Management "1" o-- "0..MAX_RECORDS" Record
+```
+
+## Build and Run
+
+### Prerequisites
+
+- GCC compiler
+- Make build tool
+
+### Instructions
+
+1. **Build the project**:
+   ```bash
+   make
+   ```
+
+2. **Run the application**:
+   ```bash
+   ./bin/scaffold
+   ```
+
+3. **Clean build artifacts**:
+   ```bash
+   make clean
+   ```
+
+## Status
+
+The project is currently in the initial scaffolding phase. The build system and core data models are implemented, and the application entry point is established.
+
+---
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
