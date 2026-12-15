@@ -1,17 +1,20 @@
 #include <stdio.h>
-#include "app.h"
 
-int main(void){
+#include "app.h"
+#include "management.h"
+
+int main(void)
+{
     Application app;
 
     app_init(&app);
 
-    printf("Universal Management System\n");
-    printf("---------------------------\n");
+    printf("=== Universal Management System ===\n\n");
 
-    printf("Management count: %d\n", app.management_count);
-    printf("Next management ID: %d\n", app.next_management_id);
-    printf("Next record ID: %d\n", app.next_record_id);
+    management_create(&app);
+
+    printf("\nTotal Managements: %d\n",
+           app.management_count);
 
     return 0;
 }
