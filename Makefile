@@ -4,7 +4,7 @@ CFLAGS = -Wall -Wextra -std=c11 -Iinclude
 
 TARGET = bin/scaffold
 
-SRC = src/main.c src/app.c src/management.c
+SRC = src/main.c src/app.c src/management.c src/record.c
 
 all: $(TARGET)
 
