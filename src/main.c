@@ -9,12 +9,12 @@ int main(void)
 
     app_init(&app);
 
-    printf("=== Universal Management System ===\n\n");
+    printf("=== Universal Management System ===\n");
 
     management_create(&app);
+    management_create(&app);
 
-    printf("\nTotal Managements: %d\n",
-           app.management_count);
+    management_list(&app);
 
     return 0;
 }

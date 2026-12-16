@@ -5,4 +5,9 @@
 
 int management_create(Application *app);
 
+
+
+int management_list(const Application *app);
+
+
 #endif
