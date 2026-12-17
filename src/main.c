@@ -10,17 +10,12 @@ int main(void)
 
     app_init(&app);
 
-    printf("=== Universal Management System ===\n");
-
-    // Create management.
     management_create(&app);
 
-    // Create record in management ID 1.
+    record_create(&app, 1);
     record_create(&app, 1);
 
-    // Verify stored record.
-    printf("\nTotal records: %d\n",
-           app.management[0].record_count);
+    record_list(&app, 1);
 
     return 0;
 }

@@ -52,3 +52,59 @@ int record_create(Application *app,int management_id){
 
     return 1;
 }
+
+/*
+    Showing list of records
+*/
+
+int record_list(const Application *app, int management_id){
+    const Management *management = NULL;
+
+    // Find management by ID.
+    for (int i= 0; i<app->management_count; i++){
+        if (app->management[i].id == management_id){
+            management = &app->management[i];
+            break;
+        }
+    }
+
+    if (management ==NULL){
+        printf("Management not found.\n");
+        return 0;
+    }
+
+    // Check whether records exist or Not
+    if (management->record_count == 0){
+        printf("No records available\n");
+        return 0;
+    }
+
+    printf("\n========== %s RECORDS ==========\n",
+           management->name);
+
+    // Display column headingss
+    printf("%-5s", "ID");
+
+    for (int i=0; i< management->field_count;i++){
+        printf("%-20s", management->fields[i]);
+    }
+
+    printf("\n");
+
+    // Display records
+    for (int i= 0; i <management->record_count; i++){
+        const Record *record = &management->records[i];
+
+        printf("%-5d",record->id);
+
+        for (int j = 0; j < management->field_count; j++){
+            printf("%-20s", record->values[j]);
+        }
+
+        printf("\n");
+    }
+
+    printf("=================================\n");
+
+    return 1;
+}
