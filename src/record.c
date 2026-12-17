@@ -108,3 +108,113 @@ int record_list(const Application *app, int management_id){
 
     return 1;
 }
+
+
+int record_find(const Application *app, int management_id, int record_id){
+    const Management *management = NULL;
+    // Find management
+    for (int i = 0; i < app->management_count; i++){
+        if (app->management[i].id == management_id){
+            management = &app->management[i];
+            break;
+        }
+    }
+
+    if (management == NULL){
+        printf("Management not found.\n");
+        return 0;
+    }
+
+    // Find record.
+    for (int i = 0; i < management->record_count;i++){
+        const Record *record = &management->records[i];
+
+        if (record->id ==record_id){
+            printf("\nRecord ID: %d\n", record->id);
+            for (int j = 0; j < management->field_count; j++) {
+                printf("%s: %s\n",
+                       management->fields[j],
+                       record->values[j]);
+            }
+            return 1;
+        }
+    }
+
+    printf("Record not found\n");
+    return 0;
+}
+
+
+int record_update(Application *app, int management_id, int record_id){
+    Management *management = NULL;
+
+    // Find management
+    for (int i = 0; i <app->management_count; i++)
+    {
+        if (app->management[i].id == management_id) {
+            management = &app->management[i];
+            break;
+        }
+    }
+
+    if (management == NULL){
+        printf("Management not found.\n");
+        return 0;
+    }
+    for (int i = 0; i <management->record_count; i++)
+    {
+        Record *record = &management->records[i];
+
+        if (record->id == record_id)
+{
+            printf("\nUpdating Record ID: %d\n", record_id);
+
+            for (int j = 0; j < management->field_count; j++){
+                printf("Enter new %s: ",management->fields[j]);
+
+                if (scanf(" %99[^\n]", record->values[j]) != 1){
+                    printf("Invalid input.\n");
+                    return 0;
+                }
+            }
+            printf("Record updated successfully.\n");
+            return 1;
+        }
+    }
+
+    printf("Record not found.\n");
+    return 0;
+}
+
+
+int record_delete(Application *app, int management_id, int record_id)
+{
+    Management *management = NULL;
+
+    for (int i = 0; i < app->management_count; i++) {
+        if (app->management[i].id == management_id) {
+            management = &app->management[i];
+            break;
+        }
+    }
+
+    if (management== NULL){
+        printf("Management not found.\n");
+        return 0;
+    }
+
+    // Find record
+    for (int i = 0; i <management->record_count; i++){
+        if (management->records[i].id == record_id){
+            // Shift remaining records 
+            for (int j = i; j <management->record_count -1; j++){
+                management->records[j] = management->records[j + 1];
+            }
+            management->record_count--;
+            printf("Record deleted successfully.\n");
+            return 1;
+        }
+    }
+    printf("Record not found.\n");
+    return 0;
+}
