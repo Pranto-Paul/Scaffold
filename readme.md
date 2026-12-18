@@ -16,9 +16,17 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 ├── Makefile          # Build configuration
 ├── bin/              # Compiled executables (git-ignored)
 ├── include/          # Header files
-│   └── models.h      # Core data structures
+│   ├── app.h         # Application initialization
+│   ├── management.h  # Management operations
+│   ├── menu.h        # Interactive menu entry point
+│   ├── models.h      # Core data structures
+│   └── record.h      # Record operations
 ├── src/              # Source files
-│   └── main.c        # Application entry point
+│   ├── app.c         # Application initialization
+│   ├── main.c        # Initializes and starts the application
+│   ├── management.c  # Management operations
+│   ├── menu.c        # Main and record menus
+│   └── record.c      # Record CRUD operations
 └── readme.md         # Project documentation
 ```
 
