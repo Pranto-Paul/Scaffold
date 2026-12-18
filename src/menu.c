@@ -1,8 +1,11 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "management.h"
 #include "menu.h"
 #include "record.h"
+
+#define ADMIN_PASSWORD "admin"
 
 static int read_int(const char *prompt, int *value){
     int result;
@@ -40,7 +43,7 @@ static void record_menu(Application *app, int management_id){
         printf("3. Find Record\n");
         printf("4. Update Record\n");
         printf("5. Delete Record\n");
-        printf("0. Back to Main Menu\n");
+        printf("0. Back to User Menu\n");
 
         status = read_int("Enter choice: ", &choice);
 
@@ -95,15 +98,125 @@ static void record_menu(Application *app, int management_id){
     }
 }
 
+static int admin_login(void)
+{
+    char password[50];
+
+    printf("Enter admin password: ");
+
+    if (fgets(password, sizeof(password), stdin) == NULL)
+        return -1;
+
+    password[strcspn(password, "\n")] = '\0';
+
+    if (strcmp(password, ADMIN_PASSWORD) != 0)
+    {
+        printf("Incorrect password. Admin access denied.\n");
+        return 0;
+    }
+
+    return 1;
+}
+
+static void admin_menu(Application *app)
+{
+    int choice;
+    int status;
+
+    while (1)
+    {
+        printf("\n========== ADMIN MENU ==========\n");
+        printf("1. Create Management\n");
+        printf("2. List Managements\n");
+        printf("0. Back to Role Menu\n");
+
+        status = read_int("Enter choice: ", &choice);
+
+        if (status == -1)
+            return;
+
+        if (status == 0)
+            continue;
+
+        switch (choice)
+        {
+            case 1:
+                management_create(app);
+                break;
+
+            case 2:
+                management_list(app);
+                break;
+
+            case 0:
+                return;
+
+            default:
+                printf("Invalid menu choice.\n");
+        }
+    }
+}
+
+static void user_menu(Application *app)
+{
+    int choice;
+    int status;
+
+    while (1)
+    {
+        printf("\n========== USER MENU ==========\n");
+        printf("1. List Managements\n");
+        printf("2. Open Management Records\n");
+        printf("0. Back to Role Menu\n");
+
+        status = read_int("Enter choice: ", &choice);
+
+        if (status == -1)
+            return;
+
+        if (status == 0)
+            continue;
+
+        switch (choice)
+        {
+            case 1:
+                management_list(app);
+                break;
+
+            case 2:
+            {
+                int management_id;
+
+                if (app->management_count == 0)
+                {
+                    printf("No managements available. Ask an admin to create one.\n");
+                    break;
+                }
+
+                management_list(app);
+                if (read_int("Enter management ID: ", &management_id) == 1)
+                    record_menu(app, management_id);
+
+                break;
+            }
+
+            case 0:
+                return;
+
+            default:
+                printf("Invalid menu choice.\n");
+        }
+    }
+}
+
 void menu_run(Application *app){
     int choice;
     int status;
 
     while (1){
         printf("\n========== UNIVERSAL MANAGEMENT SYSTEM ==========\n");
-        printf("1. Create Management\n");
-        printf("2. List Managements\n");
-        printf("3. Open Management Records\n");
+        printf("1. Admin\n");
+        printf("2. User\n");
         printf("0. Exit\n");
 
         status = read_int("Enter choice: ", &choice);
@@ -116,22 +229,16 @@ void menu_run(Application *app){
 
         switch (choice){
             case 1:
-                management_create(app);
+                status = admin_login();
+                if (status == 1)
+                    admin_menu(app);
+                else if (status == -1)
+                    return;
                 break;
 
             case 2:
-                management_list(app);
+                user_menu(app);
                 break;
-
-            case 3:
-            {
-                int management_id;
-
-                if (read_int("Enter management ID: ", &management_id) == 1)
-                    record_menu(app, management_id);
-
-                break;
-            }
 
             case 0:
                 printf("Exiting Universal Management System.\n");

@@ -62,8 +62,15 @@ int management_create(Application *app)
 
 
 int management_list(const Application *app){
+    int total_fields = 0;
+    int total_records = 0;
+
     if (app->management_count == 0){
         printf("\nSorry! No management types available\n");
+        printf("\n========== SUMMARY ==========\n");
+        printf("Total managements: 0\n");
+        printf("Total fields: 0\n");
+        printf("Total records: 0\n");
         return 0;
     }
 
@@ -83,7 +90,15 @@ int management_list(const Application *app){
 
         printf("Total Records: %d\n", management->record_count);
         printf("-------------------------------------\n");
+
+        total_fields += management->field_count;
+        total_records += management->record_count;
     }
+
+    printf("\n========== SUMMARY ==========\n");
+    printf("Total managements: %d\n", app->management_count);
+    printf("Total fields: %d\n", total_fields);
+    printf("Total records: %d\n", total_records);
 
     return 1;
 }

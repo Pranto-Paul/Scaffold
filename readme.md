@@ -7,6 +7,7 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 - **Custom Application Scaffolding**: Define application structures with multiple management modules.
 - **Dynamic Field Definitions**: Support for custom data fields per management module.
 - **Record Management**: In-memory storage and management of records.
+- **Role-based Menus**: Admins create and list management types; users manage their records.
 - **C11 Build System**: Professional build configuration using GCC and Make.
 
 ## Project Structure
@@ -76,6 +77,8 @@ classDiagram
    ```bash
    ./bin/scaffold
    ```
+   Choose **Admin** to create management types (password: `admin`), or choose
+   **User** to browse management types and manage their records.
 
 3. **Clean build artifacts**:
    ```bash
