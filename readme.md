@@ -103,4 +103,3 @@ files are not guaranteed to be compatible across platforms or compilers.
 The project is currently in the initial scaffolding phase. The build system and core data models are implemented, and the application entry point is established.
 
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
