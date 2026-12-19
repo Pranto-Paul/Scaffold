@@ -251,7 +251,7 @@ void menu_run(Application *app){
                 break;
 
             case 0:
-                printf("Exiting Universal Management System.\n");
+                printf("Exiting...\n");
                 return;
 
             default:

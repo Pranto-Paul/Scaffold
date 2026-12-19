@@ -2,11 +2,9 @@
 
 #include "record.h"
 
-// create records for each managements
 int record_create(Application *app,int management_id){
     Management *management = NULL;
 
-    // Find mAnagement by Id
     for (int i = 0; i < app->management_count; i++){
         if (app->management[i].id == management_id){
             management = &app->management[i];
@@ -19,17 +17,14 @@ int record_create(Application *app,int management_id){
         return 0;
     }
 
-    // Check record capacity.
     if (management->record_count >= MAX_RECORDS){
         printf("Sorry! Maximum record limit reached.\n");
         return 0;
     }
 
-    // Get the next available record
     Record *record =
         &management->records[management->record_count];
 
-    // Collect field values
     printf("\nCreating record for %s\n", management->name);
 
     for (int i = 0; i < management->field_count; i++){
@@ -41,10 +36,8 @@ int record_create(Application *app,int management_id){
         }
     }
 
-    // Generate globally unique ID.
     record->id = app->next_record_id++;
 
-    // Update record count.
     management->record_count++;
 
     printf("\nRecord created successfully!\n");
@@ -80,7 +73,6 @@ static void record_list_rows(const Management *management, int index)
 int record_list(const Application *app, int management_id){
     const Management *management = NULL;
 
-    // Find management by ID.
     for (int i= 0; i<app->management_count; i++){
         if (app->management[i].id == management_id){
             management = &app->management[i];
@@ -93,7 +85,6 @@ int record_list(const Application *app, int management_id){
         return 0;
     }
 
-    // Check whether records exist or Not
     if (management->record_count == 0){
         printf("No records available\n");
         return 0;
@@ -102,7 +93,6 @@ int record_list(const Application *app, int management_id){
     printf("\n========== %s RECORDS ==========\n",
            management->name);
 
-    // Display column headingss
     printf("%-5s", "ID");
 
     for (int i=0; i< management->field_count;i++){
@@ -121,7 +111,6 @@ int record_list(const Application *app, int management_id){
 
 int record_find(const Application *app, int management_id, int record_id){
     const Management *management = NULL;
-    // Find management
     for (int i = 0; i < app->management_count; i++){
         if (app->management[i].id == management_id){
             management = &app->management[i];
@@ -134,7 +123,6 @@ int record_find(const Application *app, int management_id, int record_id){
         return 0;
     }
 
-    // Find record.
     for (int i = 0; i < management->record_count;i++){
         const Record *record = &management->records[i];
 
@@ -157,7 +145,6 @@ int record_find(const Application *app, int management_id, int record_id){
 int record_update(Application *app, int management_id, int record_id){
     Management *management = NULL;
 
-    // Find management
     for (int i = 0; i <app->management_count; i++)
     {
         if (app->management[i].id == management_id) {
@@ -212,10 +199,8 @@ int record_delete(Application *app, int management_id, int record_id)
         return 0;
     }
 
-    // Find record
     for (int i = 0; i <management->record_count; i++){
         if (management->records[i].id == record_id){
-            // Shift remaining records 
             for (int j = i; j <management->record_count -1; j++){
                 management->records[j] = management->records[j + 1];
             }
