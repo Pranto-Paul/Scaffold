@@ -4,8 +4,14 @@
 #include "management.h"
 #include "menu.h"
 #include "record.h"
+#include "storage.h"
 
 #define ADMIN_PASSWORD "admin"
+
+static void save_after_change(const Application *app){
+    if (!storage_save(app))
+        fprintf(stderr, "Failed to save application data.\n");
+}
 
 static int read_int(const char *prompt, int *value){
     int result;
@@ -55,7 +61,8 @@ static void record_menu(Application *app, int management_id){
 
         switch (choice){
             case 1:
-                record_create(app, management_id);
+                if (record_create(app, management_id) == 1)
+                    save_after_change(app);
                 break;
 
             case 2:
@@ -75,7 +82,10 @@ static void record_menu(Application *app, int management_id){
                 int record_id;
 
                 if (read_int("Enter record ID: ", &record_id) == 1)
-                    record_update(app, management_id, record_id);
+                {
+                    if (record_update(app, management_id, record_id) == 1)
+                        save_after_change(app);
+                }
 
                 break;
             }
@@ -83,8 +93,10 @@ static void record_menu(Application *app, int management_id){
             case 5:{
                 int record_id;
 
-                if (read_int("Enter record ID: ", &record_id) == 1)
-                    record_delete(app, management_id, record_id);
+                if (read_int("Enter record ID: ", &record_id) == 1){
+                    if (record_delete(app, management_id, record_id) == 1)
+                        save_after_change(app);
+                }
 
                 break;
             }
@@ -98,8 +110,7 @@ static void record_menu(Application *app, int management_id){
     }
 }
 
-static int admin_login(void)
-{
+static int admin_login(void){
     char password[50];
 
     printf("Enter admin password: ");
@@ -141,7 +152,8 @@ static void admin_menu(Application *app)
         switch (choice)
         {
             case 1:
-                management_create(app);
+                if (management_create(app) == 1)
+                    save_after_change(app);
                 break;
 
             case 2:
@@ -157,8 +169,7 @@ static void admin_menu(Application *app)
     }
 }
 
-static void user_menu(Application *app)
-{
+static void user_menu(Application *app){
     int choice;
     int status;
 
@@ -187,8 +198,7 @@ static void user_menu(Application *app)
             {
                 int management_id;
 
-                if (app->management_count == 0)
-                {
+                if (app->management_count == 0){
                     printf("No managements available. Ask an admin to create one.\n");
                     break;
                 }

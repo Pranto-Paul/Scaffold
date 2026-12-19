@@ -8,6 +8,7 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 - **Dynamic Field Definitions**: Support for custom data fields per management module.
 - **Record Management**: In-memory storage and management of records.
 - **Role-based Menus**: Admins create and list management types; users manage their records.
+- **Binary Persistence**: Saves and loads application data in `data/ums.dat` on macOS and Windows.
 - **C11 Build System**: Professional build configuration using GCC and Make.
 
 ## Project Structure
@@ -16,18 +17,22 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 .
 ├── Makefile          # Build configuration
 ├── bin/              # Compiled executables (git-ignored)
+├── data/             # Runtime binary save (created automatically, git-ignored)
+│   └── ums.dat
 ├── include/          # Header files
 │   ├── app.h         # Application initialization
 │   ├── management.h  # Management operations
 │   ├── menu.h        # Interactive menu entry point
 │   ├── models.h      # Core data structures
-│   └── record.h      # Record operations
+│   ├── record.h      # Record operations
+│   └── storage.h     # Binary persistence
 ├── src/              # Source files
 │   ├── app.c         # Application initialization
 │   ├── main.c        # Initializes and starts the application
 │   ├── management.c  # Management operations
 │   ├── menu.c        # Main and record menus
-│   └── record.c      # Record CRUD operations
+│   ├── record.c      # Record CRUD operations
+│   └── storage.c     # Binary persistence
 └── readme.md         # Project documentation
 ```
 
@@ -65,6 +70,7 @@ classDiagram
 
 - GCC compiler
 - Make build tool
+- On Windows, use MinGW-w64 GCC with GNU Make (for example, through MSYS2).
 
 ### Instructions
 
@@ -79,11 +85,18 @@ classDiagram
    ```
    Choose **Admin** to create management types (password: `admin`), or choose
    **User** to browse management types and manage their records.
+   On Windows, run `bin/scaffold.exe`.
 
 3. **Clean build artifacts**:
    ```bash
    make clean
    ```
+
+Application data is stored as a raw binary copy of the `Application` structure.
+The save file is tied to the current structure layout and compiler/platform ABI;
+changes to the data structures may require a migration or a fresh save file.
+Use separate save files when switching between macOS and Windows; raw structure
+files are not guaranteed to be compatible across platforms or compilers.
 
 ## Status
 
