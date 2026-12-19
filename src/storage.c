@@ -5,12 +5,12 @@
 #ifdef _WIN32
 #include <direct.h>
 #include <windows.h>
-#define DATA_FILE "data\\ums.dat"
-#define TEMP_FILE "data\\ums.tmp"
+#define DATA_FILE "data\\scaffold.dat"
+#define TEMP_FILE "data\\scaffold.tmp"
 #else
 #include <sys/stat.h>
-#define DATA_FILE "data/ums.dat"
-#define TEMP_FILE "data/ums.tmp"
+#define DATA_FILE "data/scaffold.dat"
+#define TEMP_FILE "data/scaffold.tmp"
 #endif
 
 #include "storage.h"
@@ -18,7 +18,7 @@
 #define DATA_DIRECTORY "data"
 #define FILE_VERSION 1
 
-static const char FILE_MAGIC[8] = "UMSDATA";
+static const char FILE_MAGIC[] = "SCAFFOLD";
 
 static int create_data_directory(void)
 {

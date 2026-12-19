@@ -8,7 +8,7 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 - **Dynamic Field Definitions**: Support for custom data fields per management module.
 - **Record Management**: In-memory storage and management of records.
 - **Role-based Menus**: Admins create and list management types; users manage their records.
-- **Binary Persistence**: Saves and loads application data in `data/ums.dat` on macOS and Windows.
+- **Binary Persistence**: Saves and loads application data in `data/scaffold.dat` on macOS and Windows.
 - **C11 Build System**: Professional build configuration using GCC and Make.
 
 ## Project Structure
@@ -18,7 +18,7 @@ A modular, menu-driven management system built in C. Scaffold enables administra
 ├── Makefile          # Build configuration
 ├── bin/              # Compiled executables (git-ignored)
 ├── data/             # Runtime binary save (created automatically, git-ignored)
-│   └── ums.dat
+│   └── scaffold.dat
 ├── include/          # Header files
 │   ├── app.h         # Application initialization
 │   ├── management.h  # Management operations
