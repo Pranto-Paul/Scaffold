@@ -54,8 +54,28 @@ int record_create(Application *app,int management_id){
 }
 
 /*
-    Showing list of records
+    Showing list of records using RECURSION
 */
+
+static void record_list_rows(const Management *management, int index)
+{
+    const Record *record;
+
+    if (index >= management->record_count)
+        return;
+
+    record = &management->records[index];
+    printf("%-5d", record->id);
+
+    for (int field_index = 0;
+         field_index < management->field_count;
+         field_index++){
+        printf("%-20s", record->values[field_index]);
+    }
+
+    printf("\n");
+    record_list_rows(management, index + 1);
+}
 
 int record_list(const Application *app, int management_id){
     const Management *management = NULL;
@@ -91,18 +111,7 @@ int record_list(const Application *app, int management_id){
 
     printf("\n");
 
-    // Display records
-    for (int i= 0; i <management->record_count; i++){
-        const Record *record = &management->records[i];
-
-        printf("%-5d",record->id);
-
-        for (int j = 0; j < management->field_count; j++){
-            printf("%-20s", record->values[j]);
-        }
-
-        printf("\n");
-    }
+    record_list_rows(management, 0);
 
     printf("=================================\n");
 
